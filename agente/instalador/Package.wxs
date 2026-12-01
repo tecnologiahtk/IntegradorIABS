@@ -40,8 +40,8 @@
     </Property>
     <Launch Condition="Installed OR VersionNT64"
             Message="O Integrador IABS precisa de Windows 64 bits." />
-    <Launch Condition="Installed OR (WINBUILD &gt;= 17763)"
-            Message="O Integrador IABS precisa de Windows Server 2019 ou mais novo (ou Windows 10 versão 1809 ou mais nova)." />
+    <Launch Condition="Installed OR (WINBUILD &gt;= 14393)"
+            Message="O Integrador IABS precisa de Windows Server 2016 ou mais novo (ou Windows 10 versão 1607 ou mais nova)." />
     <Launch Condition="Privileged"
             Message="A instalação do Integrador IABS precisa de privilégio de administrador." />
 

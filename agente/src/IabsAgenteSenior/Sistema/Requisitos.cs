@@ -10,7 +10,7 @@ namespace IabsAgenteSenior.Sistema;
 /// </summary>
 public static class Requisitos
 {
-    public const int BuildMinimo = 17763; // Windows Server 2019 / Windows 10 1809
+    public const int BuildMinimo = 14393; // Windows Server 2016 / Windows 10 1607 (2.2.2; até a 2.2.1 era o 2019, build 17763)
     public const long EspacoMinimoBytes = 2L * 1024 * 1024 * 1024;
 
     public sealed record Item(string Nome, bool Ok, string Detalhe);
@@ -20,7 +20,7 @@ public static class Requisitos
         var lista = new List<Item>();
         var build = Environment.OSVersion.Version.Build;
         lista.Add(new("Windows 64 bits", Environment.Is64BitOperatingSystem, RuntimeInformation.OSArchitecture.ToString()));
-        lista.Add(new("Windows Server 2019 ou mais novo (build 17763+)", OperatingSystem.IsWindows() && build >= BuildMinimo,
+        lista.Add(new("Windows Server 2016 ou mais novo (build 14393+)", OperatingSystem.IsWindows() && build >= BuildMinimo,
             $"{RuntimeInformation.OSDescription} (build {build})"));
 
         var raiz = Path.GetPathRoot(Path.GetFullPath(pastaDados)) ?? "C:\\";
