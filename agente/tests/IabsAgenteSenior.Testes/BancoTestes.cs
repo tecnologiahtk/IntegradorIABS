@@ -63,7 +63,7 @@ public class BancoTestes
         var texto = b.TextoConexao(confiarCertificado: false);
         Assert.Contains("Encrypt=True", texto, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("Data Source=srv-senior,1433", texto);
-        Assert.Contains("Application Name=\"Integrador IABS\"", texto);
+        Assert.Contains("Application Name=\"IABS Integrador\"", texto);
         Assert.DoesNotContain("ApplicationIntent", texto, StringComparison.OrdinalIgnoreCase);
     }
 

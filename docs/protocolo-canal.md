@@ -1,6 +1,6 @@
-# Canal do Integrador IABS — protocolo 1
+# Canal do IABS Integrador — protocolo 1
 
-Contrato entre o **Integrador IABS** (agente instalado no servidor do cliente) e o servidor da IABS (Express, provedor `INTEGRADOR_IABS`). Quem muda um lado muda o outro e este arquivo.
+Contrato entre o **IABS Integrador** (agente instalado no servidor do cliente) e o servidor da IABS (Express, provedor `INTEGRADOR_IABS`). Quem muda um lado muda o outro e este arquivo.
 
 ## Ideia
 

@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging;
 namespace IabsAgenteSenior.Atualizacao;
 
 /// <summary>
-/// O serviço "Integrador IABS (atualizador)": início manual, como SYSTEM. O
+/// O serviço "IABS Integrador (atualizador)": início manual, como SYSTEM. O
 /// integrador o liga quando a IABS pede uma versão nova; ele roda o Atualizador
 /// uma vez e se desliga (o msiexec segue sozinho e religa o integrador).
 /// </summary>

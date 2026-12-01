@@ -2,8 +2,8 @@
      xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util"
      xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
 
-  <!-- Instalador do Integrador IABS (docs/protocolo-canal.md e LEIAME.md). -->
-  <Package Name="Integrador IABS"
+  <!-- Instalador do IABS Integrador (docs/protocolo-canal.md e LEIAME.md). -->
+  <Package Name="IABS Integrador"
            Manufacturer="IABS"
            Version="$(var.Versao)"
            UpgradeCode="6F1D2B7A-3C4E-4A9B-9E21-5B7C8D9E0A13"
@@ -13,12 +13,12 @@
            Codepage="1252"
            InstallerVersion="500">
 
-    <SummaryInformation Description="Integrador IABS: ponte entre a IABS e o banco do Senior, só com conexão de saída." />
+    <SummaryInformation Description="IABS Integrador: ponte entre a IABS e o banco do Senior, só com conexão de saída." />
     <!-- AllowSameVersionUpgrades: reinstalar a mesma versão por cima (2.1.0).
          IgnoreLanguage (2.1.2): reconhece a versão anterior em qualquer idioma. Até
          a 2.1.0 o pacote era 1033 (inglês) e depois 1046 (português); sem isto a
          versão nova instalava ao lado da antiga, sem trocar os arquivos. -->
-    <MajorUpgrade DowngradeErrorMessage="Uma versão mais nova do Integrador IABS já está instalada."
+    <MajorUpgrade DowngradeErrorMessage="Uma versão mais nova do IABS Integrador já está instalada."
                   Schedule="afterInstallInitialize" AllowSameVersionUpgrades="yes" IgnoreLanguage="yes" />
 
     <!-- Telas da instalação (2.1.0), em português: boas-vindas, licença de código
@@ -39,16 +39,18 @@
                       Name="CurrentBuildNumber" Type="raw" Bitness="always64" />
     </Property>
     <Launch Condition="Installed OR VersionNT64"
-            Message="O Integrador IABS precisa de Windows 64 bits." />
+            Message="O IABS Integrador precisa de Windows 64 bits." />
     <Launch Condition="Installed OR (WINBUILD &gt;= 14393)"
-            Message="O Integrador IABS precisa de Windows Server 2016 ou mais novo (ou Windows 10 versão 1607 ou mais nova)." />
+            Message="O IABS Integrador precisa de Windows 64 bits, Server 2016 ou mais novo (2016, 2019, 2022, 2025, qualquer edição) ou Windows 10 versão 1607 ou mais nova. Server 2012 e anteriores não executam o programa." />
     <Launch Condition="Privileged"
-            Message="A instalação do Integrador IABS precisa de privilégio de administrador." />
+            Message="A instalação do IABS Integrador precisa de privilégio de administrador." />
 
     <!-- Painel de Controle: só "Desinstalar" (o ARPNOMODIFY vem das telas do WixUI) -->
     <Property Id="ARPNOREPAIR" Value="1" />
     <Property Id="ARPCONTACT" Value="Suporte IABS" />
     <Property Id="ARPCOMMENTS" Value="Ponte entre a IABS e o banco do Senior: só conexão de saída e operações fixas." />
+    <Icon Id="IconeIabs" SourceFile="..\icone\iabs.ico" />
+    <Property Id="ARPPRODUCTICON" Value="IconeIabs" />
 
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="PastaIabs" Name="IABS">
@@ -58,7 +60,7 @@
     <StandardDirectory Id="ProgramMenuFolder" />
     <StandardDirectory Id="DesktopFolder" />
 
-    <Feature Id="Principal" Title="Integrador IABS" Level="1">
+    <Feature Id="Principal" Title="IABS Integrador" Level="1">
       <ComponentGroupRef Id="Binarios" />
     </Feature>
 
@@ -85,8 +87,9 @@
       </Component>
       <Component Id="AtalhoConfigurador" Directory="ProgramMenuFolder">
         <Shortcut Id="AtalhoMenuIniciar"
-                  Name="Configurar Integrador IABS"
+                  Name="Configurar IABS Integrador"
                   Description="Configura a conexão com a IABS e com o banco do Senior e mostra a situação do integrador."
+                  Icon="IconeIabs"
                   Target="[#ArquivoConfigurador]"
                   WorkingDirectory="INSTALLFOLDER" />
         <!-- padrão do WiX para atalho: chave do usuário que instala como KeyPath (ICE57) -->
@@ -95,8 +98,9 @@
       <!-- atalho na Área de Trabalho (2.1.0): abre a mesma janela de configuração -->
       <Component Id="AtalhoAreaDeTrabalho" Directory="DesktopFolder">
         <Shortcut Id="AtalhoDesktop"
-                  Name="Integrador IABS"
-                  Description="Configura o Integrador IABS e mostra se ele está conectado à IABS."
+                  Name="IABS Integrador"
+                  Description="Configura o IABS Integrador e mostra se ele está conectado à IABS."
+                  Icon="IconeIabs"
                   Target="[#ArquivoConfigurador]"
                   WorkingDirectory="INSTALLFOLDER" />
         <RegistryValue Root="HKCU" Key="Software\IABS\AgenteSenior" Name="AtalhoAreaDeTrabalho" Type="integer" Value="1" KeyPath="yes" />
@@ -115,7 +119,7 @@
         </CreateFolder>
         <ServiceInstall Id="InstalarServico"
                         Name="IabsAgenteSenior"
-                        DisplayName="Integrador IABS"
+                        DisplayName="IABS Integrador"
                         Description="Mantém o canal com a IABS e atende as operações fixas no banco do Senior."
                         Type="ownProcess"
                         Start="auto"
@@ -137,8 +141,8 @@
              ele confere o SHA-256 (IABS, GitHub e arquivo), roda o msiexec e para. -->
         <ServiceInstall Id="InstalarAtualizador"
                         Name="IabsIntegradorAtualizador"
-                        DisplayName="Integrador IABS (atualizador)"
-                        Description="Instala a versão nova do Integrador IABS quando a IABS pede, só do repositório oficial e conferida pelo SHA-256. Não fica rodando."
+                        DisplayName="IABS Integrador (atualizador)"
+                        Description="Instala a versão nova do IABS Integrador quando a IABS pede, só do repositório oficial e conferida pelo SHA-256. Não fica rodando."
                         Type="ownProcess"
                         Start="demand"
                         ErrorControl="normal"

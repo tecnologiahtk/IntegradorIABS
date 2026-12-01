@@ -32,7 +32,7 @@ public sealed class JanelaPrincipal : Form
     private static readonly Color CorFundoSuave = Color.FromArgb(246, 248, 251);
     private const string Definida = "definida — deixe em branco para manter";
     private const string PortaPadrao = "1433";
-    private const string SemAcesso = "Este usuário do Windows não tem acesso à configuração do integrador. Quem instalou abre direto; outro usuário: botão direito em \"Configurar Integrador IABS\" → Executar como administrador.";
+    private const string SemAcesso = "Este usuário do Windows não tem acesso à configuração do integrador. Quem instalou abre direto; outro usuário: botão direito em \"Configurar IABS Integrador\" → Executar como administrador.";
 
     private readonly Caminhos _caminhos;
     private readonly ILogger _logger;
@@ -119,7 +119,9 @@ public sealed class JanelaPrincipal : Form
         _caminhos = caminhos;
         _logger = LoggerFactory.Create(b => b.AddProvider(new ArquivoLoggerProvider(caminhos.PastaLogs))).CreateLogger("Configurador");
 
-        Text = "Configurar Integrador IABS";
+        Text = "Configurar IABS Integrador";
+        var ico = Path.Combine(AppContext.BaseDirectory, "iabs.ico");
+        if (File.Exists(ico)) Icon = new Icon(ico);
         StartPosition = FormStartPosition.CenterScreen;
         AutoScaleMode = AutoScaleMode.Dpi;
         ClientSize = new Size(860, 740);
@@ -217,7 +219,7 @@ public sealed class JanelaPrincipal : Form
         var p = new Panel { Dock = DockStyle.Top, Height = 78, BackColor = CorDestaque };
         p.Controls.Add(new Label
         {
-            Text = "Integrador IABS", ForeColor = Color.White, Font = new Font("Segoe UI Semibold", 15f),
+            Text = "IABS Integrador", ForeColor = Color.White, Font = new Font("Segoe UI Semibold", 15f),
             AutoSize = true, Location = new Point(22, 10),
         });
         p.Controls.Add(new Label
@@ -294,7 +296,7 @@ public sealed class JanelaPrincipal : Form
         Linha(t, "Endereço da IABS", _url,
             dica: "O mesmo endereço em que a IABS desta conexão é usada no navegador (o da produção ou o da homologação). Aparece na tela da chave, na IABS.");
         Linha(t, "Chave do integrador", ComSelo(_chave, _seloChave),
-            dica: "Na IABS: Governança → Configurações → Integrações → conexão \"Integrador IABS\" → Gerar chave. Aparece uma vez só. " +
+            dica: "Na IABS: Governança → Configurações → Integrações → conexão \"IABS Integrador\" → Gerar chave. Aparece uma vez só. " +
                   "Cada conexão usa a chave gerada no seu próprio ambiente da IABS.");
         var testar = Botao("Testar conexão");
         testar.Click += async (_, _) => await TestarIabsAsync();
@@ -742,7 +744,7 @@ public sealed class JanelaPrincipal : Form
                 $"Conexão \"{cfg.Nome}\" gravada.\n\nO serviço se conecta à IABS em até 15 segundos. Acompanhe na aba Situação."
                 + (_arquivo.Conexoes.Count > 1 ? "\n\nAs outras conexões continuam conectadas." : "")
                 + (aviso is null ? "" : $"\n\n{aviso}"),
-                "Integrador IABS", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                "IABS Integrador", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         catch (InvalidOperationException ex)
         {
@@ -879,10 +881,10 @@ public sealed class JanelaPrincipal : Form
     {
         if (_disponivel is null) return;
         var resposta = MessageBox.Show(this,
-            $"Instalar a versão {_disponivel.Versao} do Integrador IABS?\n\n" +
+            $"Instalar a versão {_disponivel.Versao} do IABS Integrador?\n\n" +
             "O instalador é baixado do repositório oficial e conferido pelo SHA-256. Durante a instalação o integrador fica " +
             "desconectado por alguns instantes e esta janela fecha; depois, abra de novo pelo atalho. A configuração fica.",
-            "Atualizar o Integrador IABS", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+            "Atualizar o IABS Integrador", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
         if (resposta != DialogResult.Yes) return;
         try
         {

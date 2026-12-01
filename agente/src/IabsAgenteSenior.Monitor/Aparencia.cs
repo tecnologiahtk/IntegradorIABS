@@ -17,7 +17,7 @@ public sealed record Aparencia(Nivel Nivel, string Titulo, IReadOnlyList<string>
     {
         get
         {
-            var texto = $"Integrador IABS: {Titulo}" + (Linhas.Count > 0 ? "\n" + string.Join("\n", Linhas.Take(2)) : "");
+            var texto = $"IABS Integrador: {Titulo}" + (Linhas.Count > 0 ? "\n" + string.Join("\n", Linhas.Take(2)) : "");
             return texto.Length <= 127 ? texto : texto[..124] + "...";
         }
     }
@@ -38,7 +38,7 @@ public static class CalculoAparencia
     /// <param name="estadoServico">"Running", "Stopped"... ou nulo se o serviço não está instalado.</param>
     public static Aparencia Calcular(StatusAgente? s, string? estadoServico, DateTimeOffset agora)
     {
-        if (estadoServico is null) return new(Nivel.Erro, "serviço não instalado", ["Reinstale o Integrador IABS."]);
+        if (estadoServico is null) return new(Nivel.Erro, "serviço não instalado", ["Reinstale o IABS Integrador."]);
         if (estadoServico != "Running")
         {
             return new(Nivel.Erro, "serviço parado", ["A IABS não consegue falar com o Senior.", "Abra a configuração e clique em Iniciar serviço."]);

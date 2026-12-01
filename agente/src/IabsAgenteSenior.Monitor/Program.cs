@@ -5,7 +5,7 @@ namespace IabsAgenteSenior.Monitor;
 internal static class Program
 {
     /// <summary>
-    /// Ícone do Integrador IABS perto do relógio. Um por sessão do Windows
+    /// Ícone do IABS Integrador perto do relógio. Um por sessão do Windows
     /// (cada usuário logado, inclusive por área de trabalho remota, vê o seu).
     /// </summary>
     [STAThread]

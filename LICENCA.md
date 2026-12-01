@@ -1,8 +1,8 @@
-# Licença de código visível — Integrador IABS
+# Licença de código visível — IABS Integrador
 
 Copyright © 2026 IABS. Todos os direitos reservados.
 
-O código-fonte do Integrador IABS é publicado para que os clientes da IABS, e quem avalia o programa por eles, possam **ver exatamente o que ele faz** antes de instalá-lo. Isto **não** é uma licença de software livre nem de código aberto no sentido da Open Source Initiative.
+O código-fonte do IABS Integrador é publicado para que os clientes da IABS, e quem avalia o programa por eles, possam **ver exatamente o que ele faz** antes de instalá-lo. Isto **não** é uma licença de software livre nem de código aberto no sentido da Open Source Initiative.
 
 ## É permitido
 

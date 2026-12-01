@@ -54,8 +54,8 @@ internal static class Program
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.ServiceProcess.TimeoutException or System.ComponentModel.Win32Exception)
         {
-            MessageBox.Show($"Não consegui {(iniciar ? "iniciar" : "parar")} o serviço Integrador IABS:\n\n{ex.Message}",
-                "Integrador IABS", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show($"Não consegui {(iniciar ? "iniciar" : "parar")} o serviço IABS Integrador:\n\n{ex.Message}",
+                "IABS Integrador", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 
@@ -94,6 +94,6 @@ internal static class Program
         MessageBox.Show(
             $"Ocorreu um erro inesperado:\n\n{ArquivoLoggerProvider.Mascarar(ex.Message)}\n\n" +
             $"O detalhe ficou no log em {caminhos.PastaLogs}. Se o problema continuar, gere o diagnóstico na aba Situação e envie ao suporte da IABS.",
-            "Configurar Integrador IABS", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            "Configurar IABS Integrador", MessageBoxButtons.OK, MessageBoxIcon.Error);
     }
 }
