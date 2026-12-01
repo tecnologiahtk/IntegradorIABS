@@ -20,7 +20,7 @@ namespace IabsAgenteSenior.Comandos;
 public static class Cli
 {
     private const string Ajuda = """
-        Integrador IABS — ponte entre a IABS e o banco do Senior (só conexão de saída, operações fixas).
+        IABS Integrador — ponte entre a IABS e o banco do Senior (só conexão de saída, operações fixas).
 
         Uso: IabsAgenteSenior.exe <comando> [opções]
 
@@ -265,7 +265,7 @@ public static class Cli
 
     private static EntradaConfiguracao PerguntarEntrada(ConfiguracaoLocal? atual, ConfiguracaoProxy? proxyDaMaquina)
     {
-        Console.WriteLine("Configuração do Integrador IABS (Enter mantém o valor entre colchetes).");
+        Console.WriteLine("Configuração do IABS Integrador (Enter mantém o valor entre colchetes).");
         foreach (var r in Requisitos.Verificar(Caminhos.PastaPadrao).Where(r => !r.Ok)) Console.WriteLine($"[AVISO] Requisito: {r.Nome} ({r.Detalhe})");
         var e = new EntradaConfiguracao
         {

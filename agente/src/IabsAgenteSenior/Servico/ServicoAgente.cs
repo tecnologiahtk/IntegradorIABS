@@ -48,7 +48,7 @@ public sealed class ServicoAgente(Caminhos caminhos, ILoggerFactory fabrica) : B
                 {
                     if ((cfg?.Conexoes.Count ?? 0) == 0 && DateTimeOffset.Now - avisouSemConfiguracao > TimeSpan.FromHours(1))
                     {
-                        _logger.LogWarning("Integrador sem configuração. Abra \"Configurar Integrador IABS\" no menu Iniciar (ou rode: IabsAgenteSenior.exe configurar).");
+                        _logger.LogWarning("Integrador sem configuração. Abra \"Configurar IABS Integrador\" no menu Iniciar (ou rode: IabsAgenteSenior.exe configurar).");
                         avisouSemConfiguracao = DateTimeOffset.Now;
                     }
                     await conexoes.SincronizarAsync(cfg?.Conexoes ?? []);
@@ -164,7 +164,7 @@ public sealed class ServicoAgente(Caminhos caminhos, ILoggerFactory fabrica) : B
                 Constantes.Versao,
                 DateTimeOffset.Now,
                 lista,
-                lista.Count == 0 ? "Aguardando configuração: abra Configurar Integrador IABS." : null));
+                lista.Count == 0 ? "Aguardando configuração: abra Configurar IABS Integrador." : null));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

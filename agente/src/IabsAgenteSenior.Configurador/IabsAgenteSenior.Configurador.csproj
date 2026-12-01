@@ -5,7 +5,8 @@
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>IabsAgenteSenior.Configurador</AssemblyName>
     <RootNamespace>IabsAgenteSenior.Configurador</RootNamespace>
-    <AssemblyTitle>Configurar Integrador IABS</AssemblyTitle>
+    <AssemblyTitle>Configurar IABS Integrador</AssemblyTitle>
+    <ApplicationIcon>..\..\icone\iabs.ico</ApplicationIcon>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <!-- publicado na mesma pasta do agente, com o mesmo runtime; sem extração nem ofuscação -->
     <SelfContained>true</SelfContained>
@@ -21,6 +22,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\IabsAgenteSenior\IabsAgenteSenior.csproj" />
+    <Content Include="..\..\icone\iabs.ico" Link="iabs.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

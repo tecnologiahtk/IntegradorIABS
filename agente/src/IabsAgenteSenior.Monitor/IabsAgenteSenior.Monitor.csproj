@@ -5,7 +5,8 @@
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>IabsAgenteSenior.Monitor</AssemblyName>
     <RootNamespace>IabsAgenteSenior.Monitor</RootNamespace>
-    <AssemblyTitle>Integrador IABS (status)</AssemblyTitle>
+    <AssemblyTitle>IABS Integrador (status)</AssemblyTitle>
+    <ApplicationIcon>..\..\icone\iabs.ico</ApplicationIcon>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <!-- mesma pasta e mesmo runtime do agente; roda sem administrador (asInvoker) -->
     <SelfContained>true</SelfContained>
@@ -19,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\IabsAgenteSenior\IabsAgenteSenior.csproj" />
+    <Content Include="..\..\icone\iabs.ico" Link="iabs.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

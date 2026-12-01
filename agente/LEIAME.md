@@ -1,4 +1,4 @@
-# Integrador IABS
+# IABS Integrador
 
 Programa da IABS instalado no servidor Windows do cliente. É a ponte entre a IABS e o banco do Senior (SQL Server) na rede interna do cliente:
 
@@ -7,7 +7,7 @@ Programa da IABS instalado no servidor Windows do cliente. É a ponte entre a IA
 - a **senha do banco fica só aqui**, cifrada pelo Windows; a IABS só conhece a chave do integrador;
 - desde a 2.2.0, a mesma instalação atende **várias conexões** (ver "Várias conexões" abaixo).
 
-Na IABS, a conexão é a opção **Integrador IABS** em Governança → Configurações → Integrações. O contrato entre os dois lados está em [`..\docs\protocolo-canal.md`](../docs/protocolo-canal.md).
+Na IABS, a conexão é a opção **IABS Integrador** em Governança → Configurações → Integrações. O contrato entre os dois lados está em [`..\docs\protocolo-canal.md`](../docs/protocolo-canal.md).
 
 ## Pastas
 
@@ -20,7 +20,7 @@ Na IABS, a conexão é a opção **Integrador IABS** em Governança → Configur
 | `instalador` | o MSI (WiX 5) |
 | `publicar` | saída do build: `app\` (pasta publicada) e `msi\` (instalador) — gerada, não versionar |
 
-O nome interno continua o da versão 1 (`IabsAgenteSenior`: serviço, pastas e executáveis), para atualizar sem desinstalar. O nome que a pessoa vê é **Integrador IABS**.
+O nome interno continua o da versão 1 (`IabsAgenteSenior`: serviço, pastas e executáveis), para atualizar sem desinstalar. O nome que a pessoa vê é **IABS Integrador**.
 
 ## Pré-requisitos (só na máquina de quem compila)
 
@@ -46,7 +46,7 @@ Avisos conhecidos do WiX, sem efeito: WIX1149 (ServiceConfig: o início automát
 
 ## Testar localmente sem instalar
 
-Com a IABS rodando no computador (`http://127.0.0.1:5000`) e uma conexão **Integrador IABS** criada nela, com a chave gerada:
+Com a IABS rodando no computador (`http://127.0.0.1:5000`) e uma conexão **IABS Integrador** criada nela, com a chave gerada:
 
 ```cmd
 dotnet run --project src\IabsAgenteSenior -- configurar --arquivo entrada.json --dados .teste
@@ -70,9 +70,9 @@ Exemplo de `entrada.json` (o arquivo é apagado depois de lido):
 
 ## Instalar no servidor do cliente
 
-1. Rodar o MSI como administrador. Ele confere os requisitos (Windows 64 bits; Windows Server 2016 / build 14393 ou mais novo, até a 2.2.1 era o 2019; administrador), mostra a licença, **pergunta a pasta** (padrão `C:\Program Files\IABS\AgenteSenior`; nas atualizações fica a mesma) e instala o serviço "Integrador IABS" (conta virtual `NT SERVICE\IabsAgenteSenior`, início automático atrasado, reinício em caso de falha), o atualizador (início manual) e os atalhos: **Integrador IABS** na Área de Trabalho e "Configurar Integrador IABS" no menu Iniciar.
-2. No fim, abre a janela **Configurar Integrador IABS** (também pelos atalhos):
-   - aba 1: endereço da IABS e a chave do integrador (gerada na IABS, na conexão Integrador IABS);
+1. Rodar o MSI como administrador. Ele confere os requisitos (Windows 64 bits; Windows Server 2016 / build 14393 ou mais novo, até a 2.2.1 era o 2019; administrador), mostra a licença, **pergunta a pasta** (padrão `C:\Program Files\IABS\AgenteSenior`; nas atualizações fica a mesma) e instala o serviço "IABS Integrador" (conta virtual `NT SERVICE\IabsAgenteSenior`, início automático atrasado, reinício em caso de falha), o atualizador (início manual) e os atalhos: **IABS Integrador** na Área de Trabalho e "Configurar IABS Integrador" no menu Iniciar.
+2. No fim, abre a janela **Configurar IABS Integrador** (também pelos atalhos):
+   - aba 1: endereço da IABS e a chave do integrador (gerada na IABS, na conexão IABS Integrador);
    - aba 2: o SQL Server do Senior e, se a empresa quiser que a IABS lance os atestados, a caixa **Permitir que a IABS lance os atestados**;
    - testar e Salvar. A aba 3 mostra se o canal de cada conexão está conectado e o último pedido.
 3. Sem interface gráfica (Server Core) ou em instalação silenciosa: `"C:\Program Files\IABS\AgenteSenior\IabsAgenteSenior.exe" configurar` (assistente) ou `configurar --arquivo config.json`.
@@ -100,7 +100,7 @@ Uma instalação pode atender mais de um ambiente: ex.: **Produção** (a IABS d
 
 ## Atualizar
 
-Desde a 2.1.0, a IABS atualiza o integrador: na tela de Integrações aparece "versão nova disponível → Atualizar". O pedido vai pelo canal e o integrador liga o serviço **Integrador IABS (atualizador)** (início manual, como SYSTEM). Ele:
+Desde a 2.1.0, a IABS atualiza o integrador: na tela de Integrações aparece "versão nova disponível → Atualizar". O pedido vai pelo canal e o integrador liga o serviço **IABS Integrador (atualizador)** (início manual, como SYSTEM). Ele:
 
 1. só aceita versão mais nova que a instalada;
 2. pega na API do GitHub o SHA-256 do `IntegradorIABS.msi` daquela versão, neste repositório, e confere com o que a IABS mandou;
@@ -113,7 +113,7 @@ Pela janela, **qualquer usuário logado no servidor** pode atualizar (desde a 2.
 
 ## Desinstalar
 
-Painel de Controle → Programas → "Integrador IABS" → Desinstalar. Remove os dois serviços (o integrador e o atualizador), `C:\Program Files\IABS\AgenteSenior`, `C:\ProgramData\IABS\AgenteSenior` (configuração, situação e logs) e, desde a 2.1.0, a lista de quem abre a janela sem administrador (`HKLM\SOFTWARE\IABS\AgenteSenior`). Na atualização de versão os dados ficam (todas as conexões). Para remover o programa e manter os dados: `msiexec /x IntegradorIABS-2.0.0.msi MANTERDADOS=1`.
+Painel de Controle → Programas → "IABS Integrador" → Desinstalar. Remove os dois serviços (o integrador e o atualizador), `C:\Program Files\IABS\AgenteSenior`, `C:\ProgramData\IABS\AgenteSenior` (configuração, situação e logs) e, desde a 2.1.0, a lista de quem abre a janela sem administrador (`HKLM\SOFTWARE\IABS\AgenteSenior`). Na atualização de versão os dados ficam (todas as conexões). Para remover o programa e manter os dados: `msiexec /x IntegradorIABS-2.0.0.msi MANTERDADOS=1`.
 
 Não saem com a desinstalação: o login do banco (DBA), regras de firewall e proxy (TI) e a chave do integrador (gere outra ou exclua a conexão na IABS).
 

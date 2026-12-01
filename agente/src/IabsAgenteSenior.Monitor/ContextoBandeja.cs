@@ -1,8 +1,7 @@
 using System.ComponentModel;
 using System.Diagnostics;
-using System.Drawing.Drawing2D;
-using System.Runtime.InteropServices;
 using System.ServiceProcess;
+using IabsAgenteSenior;
 using IabsAgenteSenior.Configuracao;
 using IabsAgenteSenior.Servico;
 
@@ -20,12 +19,11 @@ internal sealed class ContextoBandeja : ApplicationContext
     private readonly System.Windows.Forms.Timer _relogio = new() { Interval = 30_000 };
     private readonly Form _janelaOculta = new() { ShowInTaskbar = false, FormBorderStyle = FormBorderStyle.None, Size = new Size(0, 0) };
     private Nivel? _nivelAnterior;
-    private Icon? _iconeAtual;
 
     public ContextoBandeja(Caminhos caminhos)
     {
         _caminhos = caminhos;
-        _icone = new NotifyIcon { ContextMenuStrip = _menu, Visible = true };
+        _icone = new NotifyIcon { ContextMenuStrip = _menu, Icon = IconeDaMarca(), Visible = true };
         _icone.DoubleClick += (_, _) => AbrirConfiguracao();
         _relogio.Tick += (_, _) => Atualizar();
         _relogio.Start();
@@ -41,16 +39,12 @@ internal sealed class ContextoBandeja : ApplicationContext
     {
         var aparencia = CalculoAparencia.Calcular(StatusPainel.Ler(_caminhos), EstadoServico(), DateTimeOffset.Now);
 
-        var anterior = _iconeAtual;
-        _iconeAtual = Desenhar(aparencia.Nivel);
-        _icone.Icon = _iconeAtual;
-        anterior?.Dispose();
         _icone.Text = aparencia.Dica;
         MontarMenu(aparencia);
 
         if (aparencia.Nivel == Nivel.Erro && _nivelAnterior is not null && _nivelAnterior != Nivel.Erro)
         {
-            _icone.ShowBalloonTip(10_000, "Integrador IABS", $"Atenção: {aparencia.Titulo}.", ToolTipIcon.Warning);
+            _icone.ShowBalloonTip(10_000, Constantes.NomeExibicao, $"Atenção: {aparencia.Titulo}.", ToolTipIcon.Warning);
         }
         _nivelAnterior = aparencia.Nivel;
     }
@@ -71,7 +65,7 @@ internal sealed class ContextoBandeja : ApplicationContext
     private void MontarMenu(Aparencia a)
     {
         _menu.Items.Clear();
-        _menu.Items.Add(new ToolStripMenuItem($"Integrador IABS {Constantes.Versao}") { Enabled = false, Font = new Font(_menu.Font, FontStyle.Bold) });
+        _menu.Items.Add(new ToolStripMenuItem($"{Constantes.NomeExibicao} {Constantes.Versao}") { Enabled = false, Font = new Font(_menu.Font, FontStyle.Bold) });
         _menu.Items.Add(new ToolStripMenuItem($"● {char.ToUpper(a.Titulo[0])}{a.Titulo[1..]}") { Enabled = false, ForeColor = Cor(a.Nivel) });
         foreach (var linha in a.Linhas) _menu.Items.Add(new ToolStripMenuItem(linha) { Enabled = false });
         _menu.Items.Add(new ToolStripSeparator());
@@ -87,7 +81,8 @@ internal sealed class ContextoBandeja : ApplicationContext
         _menu.Items.Add("Abrir configuração...", null, (_, _) => AbrirConfiguracao());
         _menu.Items.Add("Atualizar agora", null, (_, _) => Atualizar());
         _menu.Items.Add(new ToolStripSeparator());
-        _menu.Items.Add("Ocultar ícone (o serviço continua rodando)", null, (_, _) => ExitThread());
+        // Fecha só o ícone desta sessão. O serviço do Windows continua.
+        _menu.Items.Add("Fechar", null, (_, _) => ExitThread());
     }
 
     /// <summary>
@@ -142,36 +137,12 @@ internal sealed class ContextoBandeja : ApplicationContext
         _ => Color.FromArgb(200, 40, 30),
     };
 
-    /// <summary>Bolinha colorida com um "I" branco, no tamanho de ícone pequeno do sistema.</summary>
-    private static Icon Desenhar(Nivel nivel)
+    /// <summary>Símbolo amarelo da IABS, o mesmo gravado no executável. A Ana troca este arquivo quando o ícone definitivo ficar pronto.</summary>
+    private static Icon IconeDaMarca()
     {
-        var tamanho = SystemInformation.SmallIconSize;
-        using var bmp = new Bitmap(tamanho.Width, tamanho.Height);
-        using (var g = Graphics.FromImage(bmp))
-        {
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
-            var area = new Rectangle(0, 0, tamanho.Width - 1, tamanho.Height - 1);
-            using var fundo = new SolidBrush(Cor(nivel));
-            g.FillEllipse(fundo, area);
-            using var fonte = new Font("Segoe UI", tamanho.Height * 0.52f, FontStyle.Bold, GraphicsUnit.Pixel);
-            using var formato = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-            g.DrawString("I", fonte, Brushes.White, new RectangleF(0, 0, tamanho.Width, tamanho.Height + 1), formato);
-        }
-        var handle = bmp.GetHicon();
-        try
-        {
-            return (Icon)Icon.FromHandle(handle).Clone();
-        }
-        finally
-        {
-            DestroyIcon(handle);
-        }
+        var caminho = Path.Combine(AppContext.BaseDirectory, "iabs.ico");
+        return new Icon(caminho, SystemInformation.SmallIconSize);
     }
-
-    [DllImport("user32.dll", SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool DestroyIcon(IntPtr handle);
 
     protected override void Dispose(bool disposing)
     {
@@ -180,7 +151,6 @@ internal sealed class ContextoBandeja : ApplicationContext
             _relogio.Dispose();
             _icone.Visible = false;
             _icone.Dispose();
-            _iconeAtual?.Dispose();
             _menu.Dispose();
             _janelaOculta.Dispose();
         }

@@ -4,9 +4,9 @@
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>2.2.2</Version>
+    <Version>2.2.3</Version>
     <Company>IABS</Company>
-    <Product>Integrador IABS</Product>
+    <Product>IABS Integrador</Product>
     <Copyright>IABS</Copyright>
     <Deterministic>true</Deterministic>
     <InvariantGlobalization>false</InvariantGlobalization>

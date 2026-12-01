@@ -12,9 +12,14 @@
     <PublishSingleFile>false</PublishSingleFile>
     <PublishTrimmed>false</PublishTrimmed>
     <PublishAot>false</PublishAot>
-    <AssemblyTitle>Integrador IABS</AssemblyTitle>
-    <Description>Integrador IABS: ponte entre a IABS e o banco do Senior do cliente, só com conexão de saída e operações fixas.</Description>
+    <AssemblyTitle>IABS Integrador</AssemblyTitle>
+    <Description>IABS Integrador: ponte entre a IABS e o banco do Senior do cliente, só com conexão de saída e operações fixas.</Description>
+    <ApplicationIcon>..\..\icone\iabs.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\icone\iabs.ico" Link="iabs.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
